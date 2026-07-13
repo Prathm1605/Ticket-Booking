@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Organizer Onboarding Module",
+    "description": "Tests for the Organizer Management & Onboarding API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin - Create Organizer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Organizer\",\n  \"email\": \"organizer@example.com\",\n  \"phoneNumber\": \"1234567890\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/organizers", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "organizers"] }
+      }
+    },
+    {
+      "name": "Organizer - Activate Account",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{ACTIVATION_TOKEN}}\",\n  \"password\": \"SecurePass123!\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/organizers/activate", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "organizers", "activate"] }
+      }
+    },
+    {
+      "name": "Admin - List Organizers",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/organizers?page=1&limit=10&search=&status=all", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "organizers"], "query": [ { "key": "page", "value": "1" }, { "key": "limit", "value": "10" }, { "key": "search", "value": "" }, { "key": "status", "value": "all" } ] }
+      }
+    },
+    {
+      "name": "Admin - Soft Delete Organizer",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/organizers/{{ORGANIZER_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "organizers", "{{ORGANIZER_ID}}"] }
+      }
+    }
+  ]
+}

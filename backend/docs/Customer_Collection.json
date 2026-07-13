@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Customer Registration & Verification Module",
+    "description": "Tests for the Customer self-service registration API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public - Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"5551234567\",\n  \"password\": \"SecurePass123!\",\n  \"confirmPassword\": \"SecurePass123!\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/customers/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "customers", "register"] }
+      }
+    },
+    {
+      "name": "Public - Verify Email",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{VERIFICATION_TOKEN}}\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/customers/verify-email", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "customers", "verify-email"] }
+      }
+    },
+    {
+      "name": "Public - Resend Verification",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john.doe@example.com\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/customers/resend-verification", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "customers", "resend-verification"] }
+      }
+    },
+    {
+      "name": "Protected - Get My Profile",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/customers/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "customers", "profile"] }
+      }
+    },
+    {
+      "name": "Protected - Update My Profile",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe Updated\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/customers/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "customers", "profile"] }
+      }
+    },
+    {
+      "name": "Protected - Soft Delete Account",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/customers/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "customers", "profile"] }
+      }
+    }
+  ]
+}
