@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Show Management",
+    "description": "Tests for Show Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Organizer - Create Show",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{EVENT_ID}}\",\n  \"venueId\": \"{{VENUE_ID}}\",\n  \"hallId\": \"{{HALL_ID}}\",\n  \"startTime\": \"2024-12-01T18:00:00.000Z\",\n  \"endTime\": \"2024-12-01T21:00:00.000Z\",\n  \"availableFrom\": \"2024-11-01T00:00:00.000Z\",\n  \"bookingCloseTime\": \"2024-12-01T17:00:00.000Z\",\n  \"screenFormat\": \"IMAX\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/shows", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows"] }
+      }
+    },
+    {
+      "name": "Organizer - Update Show",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"screenFormat\": \"3D\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows", "{{SHOW_ID}}"] }
+      }
+    },
+    {
+      "name": "Organizer - Update Show Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"BOOKING_OPEN\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows", "{{SHOW_ID}}", "status"] }
+      }
+    },
+    {
+      "name": "Organizer - Get Shows",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/v1/shows?eventId={{EVENT_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows"], "query": [ { "key": "eventId", "value": "{{EVENT_ID}}" } ] }
+      }
+    },
+    {
+      "name": "Organizer - Get Show by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows", "{{SHOW_ID}}"] }
+      }
+    },
+    {
+      "name": "Organizer - Soft Delete Show",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows", "{{SHOW_ID}}"] }
+      }
+    }
+  ]
+}

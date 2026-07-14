@@ -1,0 +1,25 @@
+{
+  "info": {
+    "name": "Booking Cancellation API",
+    "description": "Endpoints for securely cancelling bookings and releasing seat inventory.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/bookings/{{BOOKING_ID}}/cancel",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "bookings", "{{BOOKING_ID}}", "cancel"]
+        }
+      }
+    }
+  ]
+}

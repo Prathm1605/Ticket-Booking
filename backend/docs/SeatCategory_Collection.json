@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Seat Category Management",
+    "description": "Tests for the Admin Seat Category Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin - Create Seat Category",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"VIP\",\n  \"description\": \"Premium VIP recliners with food service.\",\n  \"color\": \"#FFD700\",\n  \"displayOrder\": 1\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/seat-categories", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "seat-categories"] }
+      }
+    },
+    {
+      "name": "Admin - Get Seat Categories",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { 
+          "raw": "http://localhost:5000/api/v1/seat-categories?page=1&limit=10&search=VIP", 
+          "protocol": "http", 
+          "host": ["localhost"], 
+          "port": "5000", 
+          "path": ["api", "v1", "seat-categories"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "search", "value": "VIP" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Get Seat Category By ID",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/seat-categories/{{SEAT_CATEGORY_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "seat-categories", "{{SEAT_CATEGORY_ID}}"] }
+      }
+    },
+    {
+      "name": "Admin - Update Seat Category",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"VVIP\",\n  \"color\": \"#FFFFFF\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/seat-categories/{{SEAT_CATEGORY_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "seat-categories", "{{SEAT_CATEGORY_ID}}"] }
+      }
+    },
+    {
+      "name": "Admin - Update Seat Category Status",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isActive\": false\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/seat-categories/{{SEAT_CATEGORY_ID}}/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "seat-categories", "{{SEAT_CATEGORY_ID}}", "status"] }
+      }
+    },
+    {
+      "name": "Admin - Delete Seat Category",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/seat-categories/{{SEAT_CATEGORY_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "seat-categories", "{{SEAT_CATEGORY_ID}}"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Show Seat Management",
+    "description": "Tests for Show Seat Generation and Availability.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Organizer - Generate Show Seats",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}/seats/generate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "shows", "{{SHOW_ID}}", "seats", "generate"]
+        }
+      }
+    },
+    {
+      "name": "Organizer - Get Show Seats",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}/seats?limit=100&status=AVAILABLE",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "shows", "{{SHOW_ID}}", "seats"],
+          "query": [
+            { "key": "limit", "value": "100" },
+            { "key": "status", "value": "AVAILABLE" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Organizer - Bulk Update Status (Block Seats)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"showSeatIds\": [\n    \"{{SHOW_SEAT_ID_1}}\",\n    \"{{SHOW_SEAT_ID_2}}\"\n  ],\n  \"status\": \"BLOCKED\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}/seats/bulk-status",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "shows", "{{SHOW_ID}}", "seats", "bulk-status"]
+        }
+      }
+    }
+  ]
+}

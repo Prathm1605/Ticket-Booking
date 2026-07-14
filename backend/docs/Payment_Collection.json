@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Payment Processing API",
+    "description": "Endpoints for initiating and verifying payments, and viewing confirmed bookings.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Initiate Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": \"{{BOOKING_ID}}\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/payments/initiate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "payments", "initiate"]
+        }
+      }
+    },
+    {
+      "name": "Webhook (Mock Verification)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookingId\": \"{{BOOKING_ID}}\",\n  \"amount\": 1200,\n  \"status\": \"SUCCESS\",\n  \"providerTransactionId\": \"txn_mock1234567\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/payments/webhook",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "payments", "webhook"]
+        }
+      }
+    },
+    {
+      "name": "Get Booking Confirmation",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/payments/bookings/{{BOOKING_ID}}/confirmation",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "payments", "bookings", "{{BOOKING_ID}}", "confirmation"]
+        }
+      }
+    }
+  ]
+}

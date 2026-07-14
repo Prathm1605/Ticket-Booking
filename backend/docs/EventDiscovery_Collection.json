@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Event Discovery API",
+    "description": "Public endpoints for customers to browse, search, and view events.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public - Get Featured Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/public/events/featured",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "public", "events", "featured"]
+        }
+      }
+    },
+    {
+      "name": "Public - Get All Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/public/events?limit=10&page=1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "public", "events"],
+          "query": [
+            { "key": "limit", "value": "10" },
+            { "key": "page", "value": "1" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Public - Search & Filter Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/public/events?search=Movie&genre=Action&city=New York&date=2024-12-01T00:00:00.000Z",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "public", "events"],
+          "query": [
+            { "key": "search", "value": "Movie" },
+            { "key": "genre", "value": "Action" },
+            { "key": "city", "value": "New York" },
+            { "key": "date", "value": "2024-12-01T00:00:00.000Z" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Public - Get Event Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/public/events/{{EVENT_ID}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "public", "events", "{{EVENT_ID}}"]
+        }
+      }
+    }
+  ]
+}

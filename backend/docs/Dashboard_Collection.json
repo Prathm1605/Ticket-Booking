@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "TicketBooking - Dashboard & Reports (Module 27)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/dashboard/admin",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "dashboard", "admin"]
+            }
+          }
+        },
+        {
+          "name": "Organizer Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{organizerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/dashboard/organizer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "dashboard", "organizer"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Revenue Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reports/revenue?page=1&limit=10&sortBy=createdAt&sortOrder=desc",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "reports", "revenue"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sortBy", "value": "createdAt" },
+                { "key": "sortOrder", "value": "desc" },
+                { "key": "fromDate", "value": "2023-01-01T00:00:00.000Z", "disabled": true },
+                { "key": "toDate", "value": "2023-12-31T23:59:59.999Z", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Booking Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{organizerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reports/bookings?status=BOOKING_CONFIRMED&search=John",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "reports", "bookings"],
+              "query": [
+                { "key": "status", "value": "BOOKING_CONFIRMED" },
+                { "key": "search", "value": "John" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Event Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{organizerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reports/events?search=Summer",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "reports", "events"],
+              "query": [
+                { "key": "search", "value": "Summer" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Show Report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{organizerToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/reports/shows?search=Arena",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "reports", "shows"],
+              "query": [
+                { "key": "search", "value": "Arena" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

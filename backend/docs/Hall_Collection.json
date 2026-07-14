@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Hall Management",
+    "description": "Tests for the Admin Hall Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin - Create Hall",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"venueId\": \"{{VENUE_ID}}\",\n  \"name\": \"IMAX Screen 1\",\n  \"description\": \"Main IMAX screen with laser projection.\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/halls", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "halls"] }
+      }
+    },
+    {
+      "name": "Admin - Get Halls",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { 
+          "raw": "http://localhost:5000/api/v1/halls?page=1&limit=10&search=IMAX", 
+          "protocol": "http", 
+          "host": ["localhost"], 
+          "port": "5000", 
+          "path": ["api", "v1", "halls"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "search", "value": "IMAX" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Get Hall By ID",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/halls/{{HALL_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "halls", "{{HALL_ID}}"] }
+      }
+    },
+    {
+      "name": "Admin - Update Hall",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"IMAX Screen 1 Updated\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/halls/{{HALL_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "halls", "{{HALL_ID}}"] }
+      }
+    },
+    {
+      "name": "Admin - Update Hall Status",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isActive\": false\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/halls/{{HALL_ID}}/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "halls", "{{HALL_ID}}", "status"] }
+      }
+    },
+    {
+      "name": "Admin - Delete Hall",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/halls/{{HALL_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "halls", "{{HALL_ID}}"] }
+      }
+    }
+  ]
+}

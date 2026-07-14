@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Venue Management",
+    "description": "Tests for the Admin Venue Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin - Create Venue",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Grand Stadium\",\n  \"address\": \"123 Main St\",\n  \"city\": \"Metropolis\",\n  \"state\": \"NY\",\n  \"country\": \"USA\",\n  \"postalCode\": \"10001\",\n  \"latitude\": 40.7128,\n  \"longitude\": -74.0060\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/venues", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "venues"] }
+      }
+    },
+    {
+      "name": "Admin - Get Venues",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { 
+          "raw": "http://localhost:5000/api/v1/venues?page=1&limit=10&search=Grand", 
+          "protocol": "http", 
+          "host": ["localhost"], 
+          "port": "5000", 
+          "path": ["api", "v1", "venues"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" },
+            { "key": "search", "value": "Grand" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Get Venue By ID",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/venues/{{VENUE_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "venues", "{{VENUE_ID}}"] }
+      }
+    },
+    {
+      "name": "Admin - Update Venue",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Grand Stadium Updated\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/venues/{{VENUE_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "venues", "{{VENUE_ID}}"] }
+      }
+    },
+    {
+      "name": "Admin - Update Venue Status",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isActive\": false\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/venues/{{VENUE_ID}}/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "venues", "{{VENUE_ID}}", "status"] }
+      }
+    },
+    {
+      "name": "Admin - Delete Venue",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ADMIN_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/venues/{{VENUE_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "venues", "{{VENUE_ID}}"] }
+      }
+    }
+  ]
+}

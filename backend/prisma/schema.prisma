@@ -55,6 +55,7 @@ model Venue {
   postalCode String    @map("postal_code")
   latitude   Float?
   longitude  Float?
+  isActive   Boolean   @default(true) @map("is_active")
   adminId    String    @map("admin_id")
   createdAt  DateTime  @default(now()) @map("created_at")
   updatedAt  DateTime  @updatedAt @map("updated_at")
@@ -67,10 +68,12 @@ model Venue {
 }
 
 model Hall {
-  id        String    @id @default(uuid())
-  venueId   String    @map("venue_id")
-  name      String
-  createdAt DateTime  @default(now()) @map("created_at")
+  id          String    @id @default(uuid())
+  venueId     String    @map("venue_id")
+  name        String
+  description String?
+  isActive    Boolean   @default(true) @map("is_active")
+  createdAt   DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
   deletedAt DateTime? @map("deleted_at")
   venue     Venue     @relation(fields: [venueId], references: [id])
@@ -82,10 +85,14 @@ model Hall {
 
 model SeatCategory {
   id           String        @id @default(uuid())
-  name         String
+  name         String        @unique
   description  String?
   color        String?
   displayOrder Int           @default(0) @map("display_order")
+  isActive     Boolean       @default(true) @map("is_active")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  deletedAt    DateTime?     @map("deleted_at")
   seats        Seat[]
   showPricings ShowPricing[]
   waitlists    Waitlist[]
@@ -211,12 +218,14 @@ model Booking {
   userId           String        @map("user_id")
   totalAmount      Decimal       @map("total_amount") @db.Decimal(10, 2)
   status           BookingStatus @default(PENDING)
-  qrToken          String        @unique @map("qr_token")
+  qrToken          String?       @unique @map("qr_token")
   confirmedAt      DateTime?     @map("confirmed_at")
   cancelledAt      DateTime?     @map("cancelled_at")
+  checkedInAt      DateTime?     @map("checked_in_at")
   createdAt        DateTime      @default(now()) @map("created_at")
   updatedAt        DateTime      @updatedAt @map("updated_at")
   bookingSeats     BookingSeat[]
+  payments         Payment[]
   user             User          @relation(fields: [userId], references: [id])
 
   @@index([userId])
@@ -235,6 +244,22 @@ model BookingSeat {
   @@unique([bookingId, showSeatId])
   @@index([showSeatId])
   @@map("booking_seats")
+}
+
+model Payment {
+  id                    String          @id @default(uuid())
+  bookingId             String          @map("booking_id")
+  provider              PaymentProvider
+  providerTransactionId String?         @unique @map("provider_transaction_id")
+  amount                Decimal         @db.Decimal(10, 2)
+  status                PaymentStatus   @default(PENDING)
+  paymentMethod         String?         @map("payment_method")
+  createdAt             DateTime        @default(now()) @map("created_at")
+  updatedAt             DateTime        @updatedAt @map("updated_at")
+  booking               Booking         @relation(fields: [bookingId], references: [id])
+
+  @@index([bookingId])
+  @@map("payments")
 }
 
 model Waitlist {
@@ -328,8 +353,20 @@ enum HoldStatus {
 
 enum BookingStatus {
   PENDING
-  CONFIRMED
+  BOOKING_CONFIRMED
   CANCELLED
+  FAILED
+}
+
+enum PaymentProvider {
+  MOCK
+  RAZORPAY
+  STRIPE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
   FAILED
 }
 

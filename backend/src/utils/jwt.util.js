@@ -65,3 +65,29 @@ export const verifyVerificationToken = (token) => {
   }
   return decoded;
 };
+
+/**
+ * Generates a Password Reset Token.
+ * @param {Object} payload Includes userId, email, hashSnapshot
+ * @returns {string} Signed JWT
+ */
+export const generatePasswordResetToken = (payload) => {
+  return jwt.sign(
+    { ...payload, purpose: 'password_reset' },
+    process.env.JWT_PASSWORD_RESET_SECRET,
+    { expiresIn: process.env.JWT_PASSWORD_RESET_EXPIRES_IN || '1h' }
+  );
+};
+
+/**
+ * Verifies a Password Reset Token.
+ * @param {string} token 
+ * @returns {Object} Decoded payload
+ */
+export const verifyPasswordResetToken = (token) => {
+  const decoded = jwt.verify(token, process.env.JWT_PASSWORD_RESET_SECRET);
+  if (decoded.purpose !== 'password_reset') {
+    throw new Error('Invalid token purpose');
+  }
+  return decoded;
+};

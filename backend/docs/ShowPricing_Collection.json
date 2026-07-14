@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Show Pricing Management",
+    "description": "Tests for Organizer Show Pricing API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Organizer - Create Single Show Pricing",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"showId\": \"{{SHOW_ID}}\",\n  \"seatCategoryId\": \"{{SEAT_CATEGORY_ID}}\",\n  \"price\": 150.00\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/show-pricing", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "show-pricing"] }
+      }
+    },
+    {
+      "name": "Organizer - Bulk Create Show Pricing",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pricings\": [\n    {\n      \"showId\": \"{{SHOW_ID}}\",\n      \"seatCategoryId\": \"{{SEAT_CATEGORY_ID_1}}\",\n      \"price\": 200.50\n    },\n    {\n      \"showId\": \"{{SHOW_ID}}\",\n      \"seatCategoryId\": \"{{SEAT_CATEGORY_ID_2}}\",\n      \"price\": 100.00\n    }\n  ]\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/show-pricing/bulk", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "show-pricing", "bulk"] }
+      }
+    },
+    {
+      "name": "Organizer - Get Pricing by Show",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/shows/{{SHOW_ID}}/pricing?page=1&limit=100", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "shows", "{{SHOW_ID}}", "pricing"], "query": [ { "key": "page", "value": "1" }, { "key": "limit", "value": "100" } ] }
+      }
+    },
+    {
+      "name": "Organizer - Get All Show Pricings",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/show-pricing?page=1&limit=10", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "show-pricing"], "query": [ { "key": "page", "value": "1" }, { "key": "limit", "value": "10" } ] }
+      }
+    },
+    {
+      "name": "Organizer - Get Single Show Pricing",
+      "request": {
+        "method": "GET",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/show-pricing/{{SHOW_PRICING_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "show-pricing", "{{SHOW_PRICING_ID}}"] }
+      }
+    },
+    {
+      "name": "Organizer - Update Show Pricing",
+      "request": {
+        "method": "PATCH",
+        "header": [ 
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" } 
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 175.75\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/show-pricing/{{SHOW_PRICING_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "show-pricing", "{{SHOW_PRICING_ID}}"] }
+      }
+    },
+    {
+      "name": "Organizer - Delete Show Pricing",
+      "request": {
+        "method": "DELETE",
+        "header": [ { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" } ],
+        "url": { "raw": "http://localhost:5000/api/v1/show-pricing/{{SHOW_PRICING_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "show-pricing", "{{SHOW_PRICING_ID}}"] }
+      }
+    }
+  ]
+}

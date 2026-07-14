@@ -1,0 +1,105 @@
+{
+  "info": {
+    "name": "Event Management",
+    "description": "Tests for Event Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Organizer - Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"The Phantom of the Opera\",\n  \"durationMinutes\": 150,\n  \"posterUrl\": \"https://example.com/poster.jpg\",\n  \"description\": \"A musical classic.\",\n  \"genre\": \"Musical\",\n  \"language\": \"English\",\n  \"certificate\": \"U/A\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/events", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events"] }
+      }
+    },
+    {
+      "name": "Organizer - Update Event",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"durationMinutes\": 160\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/events/{{EVENT_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events", "{{EVENT_ID}}"] }
+      }
+    },
+    {
+      "name": "Organizer - Publish Event",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"PUBLISHED\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/events/{{EVENT_ID}}/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events", "{{EVENT_ID}}", "status"] }
+      }
+    },
+    {
+      "name": "Organizer - Archive Event",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ARCHIVED\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/api/v1/events/{{EVENT_ID}}/status", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events", "{{EVENT_ID}}", "status"] }
+      }
+    },
+    {
+      "name": "Organizer - Soft Delete Event",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/v1/events/{{EVENT_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events", "{{EVENT_ID}}"] }
+      }
+    },
+    {
+      "name": "Organizer - Get Own Events",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{ORGANIZER_TOKEN}}" }
+        ],
+        "url": { "raw": "http://localhost:5000/api/v1/organizers/events", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "organizers", "events"] }
+      }
+    },
+    {
+      "name": "Public - Get Public Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:5000/api/v1/events", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events"] }
+      }
+    },
+    {
+      "name": "Public - Get Event Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:5000/api/v1/events/{{EVENT_ID}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api", "v1", "events", "{{EVENT_ID}}"] }
+      }
+    }
+  ]
+}

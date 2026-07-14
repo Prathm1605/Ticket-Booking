@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Booking Creation API",
+    "description": "Endpoints for managing seat holds and finalizing bookings.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Seat Holds",
+      "item": [
+        {
+          "name": "Hold Seats",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showId\": \"{{SHOW_ID}}\",\n  \"seatIds\": [\n    \"{{SEAT_ID_1}}\",\n    \"{{SEAT_ID_2}}\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/v1/booking/hold",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "v1", "booking", "hold"]
+            }
+          }
+        },
+        {
+          "name": "Release Holds",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showId\": \"{{SHOW_ID}}\",\n  \"seatIds\": [\n    \"{{SEAT_ID_1}}\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/v1/booking/hold",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "v1", "booking", "hold"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Holds",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/v1/booking/hold",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "v1", "booking", "hold"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"showId\": \"{{SHOW_ID}}\",\n  \"seatIds\": [\n    \"{{SEAT_ID_1}}\",\n    \"{{SEAT_ID_2}}\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/v1/booking",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "v1", "booking"]
+            }
+          }
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/v1/booking/me?page=1&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "v1", "booking", "me"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Booking Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{CUSTOMER_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/v1/booking/{{BOOKING_ID}}",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "v1", "booking", "{{BOOKING_ID}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

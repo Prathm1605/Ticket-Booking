@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "Show Discovery API",
+    "description": "Public endpoints for fetching show details and rendering seat maps.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public - Get Show Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/public/shows/{{SHOW_ID}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "public", "shows", "{{SHOW_ID}}"]
+        }
+      }
+    },
+    {
+      "name": "Public - Get Show Seat Map",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/public/shows/{{SHOW_ID}}/seats",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "public", "shows", "{{SHOW_ID}}", "seats"]
+        }
+      }
+    }
+  ]
+}

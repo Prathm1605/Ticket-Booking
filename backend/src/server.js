@@ -1,7 +1,11 @@
 import http from 'http';
-import { Server } from 'socket.io';
+
 import 'dotenv/config';
 import app from './app.js';
+
+import { initializeSocket } from './socket/socket.js';
+import './shared/workers/hold-expiration.worker.js';
+import './shared/workers/waitlist.worker.js';
 
 const PORT = process.env.PORT || 5000;
 
@@ -9,20 +13,7 @@ const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);
 
 // Initialize Socket.io
-const io = new Server(server, {
-  cors: {
-    origin: process.env.CLIENT_URL || '*',
-    methods: ['GET', 'POST']
-  }
-});
-
-io.on('connection', (socket) => {
-  console.log(`Socket connected: ${socket.id}`);
-  
-  socket.on('disconnect', () => {
-    console.log(`Socket disconnected: ${socket.id}`);
-  });
-});
+initializeSocket(server);
 
 // Start server
 server.listen(PORT, () => {
