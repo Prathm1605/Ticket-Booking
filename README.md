@@ -43,8 +43,3 @@ The project is structured as a Modular Monolith with separate frontend and backe
 *   **API Documentation:** Once the backend is running, access the Swagger UI at `http://localhost:5000/api/docs`.
 *   **Database Schema:** The complete DB schema is located at `backend/prisma/schema.prisma`.
 *   **System Design & Logic:** Please review `System_Design.md` in the root folder for an in-depth explanation of the Seat Hold TTL, Waitlist logic, and Concurrency strategies.
-
-## Deployment
-
-*   **Backend:** Can be deployed to Render or Railway via Docker or native Node environments. Ensure Redis and PostgreSQL add-ons are attached.
-*   **Frontend:** Can be deployed to Vercel or Netlify. Set the `VITE_API_URL` environment variable to your hosted backend URL.
