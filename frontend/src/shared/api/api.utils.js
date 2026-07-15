@@ -9,11 +9,16 @@
  * @param {Object} responseData - The raw response.data from Axios
  * @returns {any} The inner data payload
  */
-export const unwrapResponse = (responseData) => {
-  if (responseData && typeof responseData === 'object' && 'data' in responseData) {
-    return responseData.data;
+export const unwrapResponse = (response) => {
+  // First, extract the payload from the Axios response object
+  const payload = response?.data || response;
+  
+  // Then, extract the inner data from our standard API envelope { success: true, data: ... }
+  if (payload && typeof payload === 'object' && 'success' in payload) {
+    return payload.data !== undefined ? payload.data : payload;
   }
-  return responseData;
+  
+  return payload;
 };
 
 /**

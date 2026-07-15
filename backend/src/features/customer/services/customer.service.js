@@ -12,12 +12,17 @@ export const registerCustomer = async (data) => {
     throw new AppError('Email address is already in use', 409, ERROR_CODES.VALIDATION_FAILED);
   }
 
-  const existingPhone = await customerRepo.findCustomerByPhone(data.phoneNumber);
-  if (existingPhone) {
-    throw new AppError('Phone number is already in use', 409, ERROR_CODES.VALIDATION_FAILED);
+  if (data.phoneNumber) {
+    const existingPhone = await customerRepo.findCustomerByPhone(data.phoneNumber);
+    if (existingPhone) {
+      throw new AppError('Phone number is already in use', 409, ERROR_CODES.VALIDATION_FAILED);
+    }
   }
 
   const customerData = { ...data };
+  if (!customerData.phoneNumber) {
+    delete customerData.phoneNumber; // Don't save empty string
+  }
   delete customerData.confirmPassword; // Already validated to match
 
   const passwordHash = await hashPassword(customerData.password);

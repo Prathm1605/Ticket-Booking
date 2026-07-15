@@ -3,14 +3,19 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Link, FormControlLabel } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AppTextField, AppButton, AppCheckbox } from '../../../shared/components';
 import { PasswordField } from './PasswordField';
 import { loginSchema } from '../schemas/login.schema';
 import { useLogin } from '../hooks/useLogin';
 import { ROUTES } from '../../../shared/constants/routes';
-import { formatValidationErrors } from '../utils/auth.utils';
+import { formatValidationErrors, mapCurrentUser, getDefaultRedirect } from '../utils/auth.utils';
+import { useAuthStore } from '../store/useAuthStore';
 
 export const LoginForm = () => {
+  const navigate = useNavigate();
+  const { setUser } = useAuthStore();
+
   const { control, handleSubmit, setError, formState: { errors } } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -21,6 +26,13 @@ export const LoginForm = () => {
   });
 
   const { mutate: login, isPending } = useLogin({
+    onSuccess: (data) => {
+      if (data?.user) {
+        const user = mapCurrentUser(data.user);
+        setUser(user);
+        navigate(getDefaultRedirect(user), { replace: true });
+      }
+    },
     onError: (error) => formatValidationErrors(error, setError),
   });
 

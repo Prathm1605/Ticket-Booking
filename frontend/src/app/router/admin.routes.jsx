@@ -6,7 +6,9 @@ import AdminLayout from '../../layouts/AdminLayout';
 import { ProtectedRoute, RoleGuard } from './guards';
 
 // Lazy load pages
-const AdminDashboard = React.lazy(() => Promise.resolve({ default: () => <div>Admin Dashboard Placeholder</div> }));
+const AdminDashboard = React.lazy(() => import('../../features/admin-dashboard/pages/AdminDashboardPage.jsx'));
+const UsersPage = React.lazy(() => import('../../features/user-management/pages/UsersPage.jsx'));
+const OrganizersPage = React.lazy(() => import('../../features/organizer-management/pages/OrganizersPage.jsx'));
 
 export const adminRoutes = [
   {
@@ -27,6 +29,28 @@ export const adminRoutes = [
           </Suspense>
         ),
         title: 'Admin Dashboard',
+        requiresAuth: true,
+        allowedRoles: ['ADMIN']
+      },
+      {
+        path: 'users',
+        element: (
+          <Suspense fallback={<AppPageLoader />}>
+            <UsersPage />
+          </Suspense>
+        ),
+        title: 'User Management',
+        requiresAuth: true,
+        allowedRoles: ['ADMIN']
+      },
+      {
+        path: 'organizers',
+        element: (
+          <Suspense fallback={<AppPageLoader />}>
+            <OrganizersPage />
+          </Suspense>
+        ),
+        title: 'Organizer Management',
         requiresAuth: true,
         allowedRoles: ['ADMIN']
       },

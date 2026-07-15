@@ -15,7 +15,8 @@ const EventDetailsPage = lazy(() => import('../../features/event-discovery/pages
 const ShowSelectionPage = lazy(() => import('../../features/show-discovery/pages/ShowSelectionPage'));
 const SeatMapPage = lazy(() => import('../../features/show-discovery/pages/SeatMapPage'));
 
-const RegisterPage = lazy(() => Promise.resolve({ default: () => <div>Register Page (Coming Soon)</div> }));
+const RegisterPage = lazy(() => import('../../features/customer/pages/RegisterPage'));
+const VerifyEmailPage = lazy(() => import('../../features/customer/pages/VerifyEmailPage'));
 
 // Auth pages
 const LoginPage = lazy(() => import('../../features/auth/pages/LoginPage').then(module => ({ default: module.LoginPage })));
@@ -103,6 +104,16 @@ export const publicRoutes = [
           </Suspense>
         ),
         title: 'Register',
+        requiresAuth: false,
+      },
+      {
+        path: ROUTES.VERIFY_EMAIL,
+        element: (
+          <Suspense fallback={<AppPageLoader />}>
+            <VerifyEmailPage />
+          </Suspense>
+        ),
+        title: 'Verify Email',
         requiresAuth: false,
       },
       {

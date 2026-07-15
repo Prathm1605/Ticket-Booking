@@ -7,12 +7,41 @@
 export const ENDPOINTS = {
   AUTH: {
     LOGIN: '/auth/login',
-    REGISTER: '/auth/register',
     LOGOUT: '/auth/logout',
     REFRESH: '/auth/refresh',
     ME: '/auth/me',
     FORGOT_PASSWORD: '/auth/forgot-password',
     RESET_PASSWORD: '/auth/reset-password',
+  },
+  CUSTOMERS: {
+    REGISTER: '/customers/register',
+    VERIFY_EMAIL: '/customers/verify-email',
+    RESEND_VERIFICATION: '/customers/resend-verification',
+    PROFILE: '/customers/profile',
+  },
+  ORGANIZER_DASHBOARD: {
+    OVERVIEW: '/dashboard/organizer',
+    REVENUE_REPORT: '/reports/revenue',
+    BOOKING_REPORT: '/reports/bookings',
+    EVENT_REPORT: '/reports/events',
+  },
+  ADMIN_DASHBOARD: {
+    OVERVIEW: '/dashboard/admin',
+    REVENUE_REPORT: '/reports/revenue',
+    BOOKING_REPORT: '/reports/bookings',
+    EVENT_REPORT: '/reports/events',
+  },
+  ADMIN_USERS: {
+    LIST: '/admin/users',
+    DETAILS: (id) => `/admin/users/${id}`,
+    STATUS: (id) => `/admin/users/${id}/status`,
+    DELETE: (id) => `/admin/users/${id}`,
+  },
+  ADMIN_ORGANIZERS: {
+    LIST: '/admin/organizers',
+    DETAILS: (id) => `/admin/organizers/${id}`,
+    STATUS: (id) => `/admin/organizers/${id}/status`,
+    DELETE: (id) => `/admin/organizers/${id}`,
   },
   DISCOVERY: {
     EVENTS: '/discovery/events',

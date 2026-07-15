@@ -8,6 +8,22 @@ export const QUERY_KEYS = {
   AUTH: {
     ME: 'auth_me',
   },
+  CUSTOMER: {
+    PROFILE: 'customer_profile',
+    VERIFY_EMAIL: 'customer_verify_email',
+  },
+  ORGANIZER_DASHBOARD: 'organizer_dashboard',
+  ADMIN_DASHBOARD: 'admin_dashboard',
+  REVENUE_REPORT: 'revenue_report',
+  BOOKING_REPORT: 'booking_report',
+  ADMIN_USERS: {
+    LIST: (filters) => ['admin_users', 'list', filters],
+    DETAILS: (id) => ['admin_users', 'details', id],
+  },
+  ADMIN_ORGANIZERS: {
+    LIST: (filters) => ['admin_organizers', 'list', filters],
+    DETAILS: (id) => ['admin_organizers', 'details', id],
+  },
   USERS: {
     PROFILE: 'users_profile',
     LIST: 'users_list',
@@ -36,7 +52,7 @@ export const QUERY_KEYS = {
     ALL: ['bookings'],
     LIST: (filters) => ['bookings', 'list', filters],
     DETAILS: (id) => ['bookings', 'details', id],
-    HOLD: ['bookings', 'hold'], // Added for hold recovery
+    HOLD: ['bookings', 'hold'], 
   },
   PAYMENTS: {
     DETAILS: (id) => ['payments', 'details', id],

@@ -81,13 +81,11 @@ export const getDefaultRedirect = (user) => {
 
   switch (user.role) {
     case ROLES.ADMIN:
-      // return ROUTES.ADMIN_DASHBOARD; (For future module)
-      return ROUTES.HOME;
+      return ROUTES.ADMIN.DASHBOARD;
     case ROLES.ORGANIZER:
-      // return ROUTES.ORGANIZER_DASHBOARD; (For future module)
-      return ROUTES.HOME;
+      return ROUTES.ORGANIZER.DASHBOARD;
     case ROLES.CUSTOMER:
-      return ROUTES.HOME;
+      return ROUTES.EVENTS;
     default:
       return ROUTES.HOME;
   }

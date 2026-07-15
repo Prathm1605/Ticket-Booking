@@ -27,6 +27,8 @@ import ticketValidationRoutes from './features/ticket-validation/routes/ticket-v
 import dashboardRoutes from './features/dashboard/routes/dashboard.routes.js';
 import waitlistRoutes from './features/waitlist/routes/waitlist.routes.js';
 import calendarRoutes from './features/calendar/routes/calendar.routes.js';
+import adminUsersRoutes from './features/admin/users/routes/admin-users.routes.js';
+import adminOrganizersRoutes from './features/admin/organizers/routes/admin-organizers.routes.js';
 import { setupSwagger } from './config/swagger.js';
 import logger from './config/logger.config.js';
 
@@ -92,6 +94,8 @@ app.use('/api/v1/tickets', ticketRoutes);
 app.use('/api/v1', dashboardRoutes);
 app.use('/api/v1/waitlist', waitlistRoutes);
 app.use('/api/v1/bookings', calendarRoutes);
+app.use('/api/v1/admin/users', adminUsersRoutes);
+app.use('/api/v1/admin/organizers', adminOrganizersRoutes);
 
 // 404 handler
 app.use((req, res) => {

@@ -6,7 +6,7 @@ import OrganizerLayout from '../../layouts/OrganizerLayout';
 import { ProtectedRoute, RoleGuard } from './guards';
 
 // Lazy load pages
-const OrganizerDashboard = React.lazy(() => Promise.resolve({ default: () => <div>Organizer Dashboard Placeholder</div> }));
+const OrganizerDashboard = React.lazy(() => import('../../features/organizer-dashboard/pages/OrganizerDashboardPage'));
 
 export const organizerRoutes = [
   {
